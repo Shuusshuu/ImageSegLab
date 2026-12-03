@@ -25,6 +25,8 @@ Independent redevelopment began in December 2026, focusing on algorithmic correc
 - Explicit input validation for RGB image shape and data type, cluster count, iteration count, and random seed.
 - Optional detailed segmentation outputs, including pixel-level cluster labels and floating-point cluster centroids.
 - Backward-compatible image-only output for existing segmentation workflows.
+- Within-cluster sum of squares (WCSS) calculation using floating-point cluster centroids.
+- Experimental evaluation of the relationship between cluster count and inertia.
 
 ## Technical Stack
 
@@ -52,7 +54,7 @@ The notebook currently requires local image files in the `data/` directory. Data
 - Custom K-Means currently supports only nonempty uint8 RGB images. Grayscale, RGBA, and floating-point images are not supported.
 - Empty-cluster handling does not guarantee that all requested clusters are occupied.
 - Random centroid initialization may lead to different local optima.
-- Clustering objective values, convergence history, and iteration statistics are not yet exposed.
+- Convergence history, iteration count, and convergence status are not yet exposed.
 - If the maximum iteration count is reached before convergence, the final centroids may not equal the means of the final assigned clusters.
 - Color-only K-Means does not incorporate spatial information.
 - The original OpenCV K-Means implementation has not yet been systematically validated.
