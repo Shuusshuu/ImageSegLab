@@ -22,6 +22,7 @@ Independent redevelopment began in December 2026, focusing on algorithmic correc
 - Empty-cluster handling by retaining previous centroids.
 - Reproducible random initialization using an independent NumPy random number generator.
 - Local image loading using a small subset of CIFAR-10 images.
+- Explicit input validation for RGB image shape and data type, cluster count, iteration count, and random seed.
 
 ## Technical Stack
 
@@ -46,7 +47,7 @@ The notebook currently requires local image files in the `data/` directory. Data
 
 ## Current Limitations
 
-- Explicit input validation is not yet implemented.
+- Custom K-Means currently supports only nonempty uint8 RGB images. Grayscale, RGBA, and floating-point images are not supported.
 - Empty-cluster handling does not guarantee that all requested clusters are occupied.
 - Random centroid initialization may lead to different local optima.
 - Custom K-Means returns only the reconstructed image.
